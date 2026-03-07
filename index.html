@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝓅𝒶𝓉𝒾𝓃𝑒𝓉𝑒 𝑒𝓁𝑒𝒸𝓉𝓇𝒾𝒸𝑜 𝟨𝟢𝓋 </title>
+    <style> .boton-comprar {
+    display: inline-block;    /* Permite dar tamaño al enlace */
+    padding: 10px 20px;       /* Espaciado interno (arriba/abajo y lados) */
+    background-color: #2e7d32; /* El color verde oscuro que quieres */
+    color: white !important;   /* Color de la letra en blanco */
+    text-decoration: none;     /* Quita la línea azul de debajo */
+    border-radius: 5px;        /* Bordes redondeados */
+    font-weight: bold;         /* Letra en negrita */
+    text-align: center;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+
+.boton-comprar:hover {
+    background-color: #1b5e20; 
+    
+}
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+        .top-bar {
+            background: #222;
+            color: #fff;
+            padding: 0.5rem 2rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        header {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            padding: 1.5rem 2rem 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        nav {
+            background: #f2f2f2;
+            padding: 0.5rem 2rem;
+            display: flex;
+            gap: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        nav a {
+            color: #333;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        nav a:hover {
+            background: #e0e0e0;
+        }
+        .container {
+            display: flex;
+            margin: 2rem;
+        }
+        .sidebar {
+            width: 220px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.07);
+            padding: 1.5rem 1rem;
+            margin-right: 2rem;
+        }
+        .sidebar h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #2e7d32;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 0.7rem;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .sidebar li:hover {
+            color: #2e7d32;
+        }
+        .sidebar .filter {
+            margin-top: 2rem;
+        }
+        .sidebar label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        main {
+            flex: 1;
+        }
+        section {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.07);
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .product-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+        .product-card h3 {
+            font-size: 1.1rem;
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+        .product-card p {
+            color: #333;
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
+        }
+        .product-card .price {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 0.7rem;
+        }
+        .product-card .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.9rem;
+            margin-left: 0.5rem;
+        }
+        .product-card .offer {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff5252;
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .product-card .colors {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-bottom: 0.7rem;
+        }
+        .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            display: inline-block;
+        }
+        .product-card .fav {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: border 0.2s;
+        }
+        .product-card .fav:hover {
+            border: 1.5px solid #1976d2;
+        }
+        .product-card button {
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .product-card button:hover {
+            background: #1976d2;
+        }
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        Realiza tu primer pedido con el código ninebotAM y ahórrate los gastos de envío en España peninsular.
+    </div>
+    <header>
+        <div class="logo">𝓅𝒶𝓉𝒾𝓃𝑒𝓉𝑒 𝑒𝓁𝑒𝒸𝓉𝓇𝒾𝒸𝑜 𝟨𝟢𝓋</div>
+        <div>
+            <input type="text" placeholder="Buscar productos" style="padding:0.5rem;border-radius:4px;border:1px solid #ccc;">
+            <span style="margin-left:1rem;font-size:1.3rem;">🛒</span>
+        </div>
+    </header>
+    <nav>
+        <a href="#home">𝖎𝖓𝖎𝖈𝖎𝖔</a>
+        <a href="#biblioteca">𝖇𝖎𝖇𝖑𝖎𝖔𝖙𝖊𝖈𝖆</a>
+        <a href="#productos">𝖕𝖗𝖔𝖉𝖚𝖈𝖙𝖔𝖘</a>
+        <a href="#informacion">𝕸á𝖘 𝕴𝖓𝖋𝖔𝖗𝖒𝖆𝖈𝖎ó𝖓</a>
+    </nav>
+    <div class="container">
+        <aside class="sidebar">
+            <h3>𝕮𝖆𝖙𝖊𝖌𝖔𝖗í𝖆𝖘</h3>
+            <ul>
+                <li>Patinetes eléctricos</li>
+
+            </ul>
+            <div class="filter">
+                <h3>Filtrar por</h3>
+                <label><input type="checkbox"> Gris</label>
+                <label><input type="checkbox"> Blanco</label>
+                <label><input type="checkbox"> Negro</label>
+                <label><input type="checkbox"> Verde</label>
+            </div>
+        </aside>
+        <main>
+            <section id="home">
+                <h2>𝖎𝖓𝖎𝖈𝖎𝖔</h2>
+                <p>En <b>Patinetes Eléctricos</b> estamos especializados en patinetes eléctricos y ecológicos. Si estás pensando en comprar patinete eléctrico, te sugerimos el clásico sin asiento o, si prefieres mayor comodidad, el modelo de patín eléctrico con asiento. Encontrarás todo en nuestra tienda: alta calidad y garantía superior a los demás en monopatines eléctricos para adaptarse a tus necesidades. ¡Ofrecemos una experiencia única en electric scooter!</p>
+            </section>
+            <section id="biblioteca">
+                <h2>Biblioteca</h2>
+                <ul>
+                    <li><a href="#">Cómo elegir el patinete eléctrico perfecto: 
+Elegir un patinete eléctrico puede parecer complicado, pero si tienes en cuenta algunos factores clave podrás encontrar el modelo que mejor se adapte a tus necesidades. Aquí tienes los aspectos más importantes que debes considerar.
+
+1. Define el uso que le vas a dar
+Antes de comprar un patinete, piensa para qué lo vas a utilizar. No es lo mismo usarlo para trayectos cortos por la ciudad que para recorridos largos o con muchas cuestas. Elegir el modelo depende principalmente del uso que le des.
+
+
+Ejemplos:
+Trayectos cortos: modelos ligeros y económicos.
+Uso diario en ciudad: patinetes con más autonomía y comodidad.
+Zonas con cuestas: modelos con motor más potente.
+
+
+2. Potencia del motor
+La potencia determina qué tan bien acelera el patinete y cómo sube las cuestas.
+
+
+Recomendaciones:
+250–400 W: trayectos cortos y terrenos planos.
+400–500 W: uso urbano habitual.
+Más de 500 W: para cuestas o usuarios más exigentes.
+Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
+
+                    <li><a href="#">Mantenimiento básico de patinetes</a></li>
+                    <li><a href="#">Normativas de circulación en España</a></li>
+                    <li><a href="#">Beneficios ambientales de los patinetes eléctricos</a></li>
+                </ul>
+            </section>
+            <section id="productos">
+                <h2>Productos</h2>
+                <div class="product-list">
+                    <div class="product-card">
+                        <span class="fav">♡</span>
+                        <img src="https://cdn.wallapop.com/images/10420/kc/y0/__/c10420p1231065555/i6296081120.jpg?pictureSize=W640" alt="Patinete Eléctrico con asiento">
+                        <h3>Patinete Eléctrico ninebot modificado </h3>
+                        <p>Velocidad máxima: 25 km/h deslimitado: 111km/h <br>Autonomía: 90km</p>
+                        <div class="colors">
+                            <span class="color-dot" style="background:#b0b0b0"></span>
+                            <span class="color-dot" style="background:#fff"></span>
+                            <span class="color-dot" style="background:#000"></span>
+                        </div>
+                        <div class="price">990,00 €</div>
+                        <a href="compra.html?nombre=Patinete Ninebot Modificado&precio=990&img=https://cdn.wallapop.com/images/10420/kc/y0/__/c10420p1231065555/i6296081120.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
+                    </div>
+                    <div class="product-card">
+                        <span class="fav">♡</span>
+                        <img src="https://cdn.wallapop.com/images/10420/kg/33/__/c10420p1236341447/i6329357621.jpg?pictureSize=W640" alt="M41 Tank Dual Motor">
+                        <h3>Patinete Eléctrico xiaomi modificado </h3>
+                        <p>Velocidad máxima: 25 km/h deslimitado: 90km/h <br>Autonomía: 60 km</p>
+                        <div class="colors">
+                            <span class="color-dot" style="background:#ff5252"></span>
+                            <span class="color-dot" style="background:#1976d2"></span>
+                            <span class="color-dot" style="background:#cddc39"></span>
+                            <span class="color-dot" style="background:#4caf50"></span>
+                        </div>
+                        <div class="price">750,00 €</div>
+                        <a href="compra.html?nombre=Patinete Xiaomi Modificado&precio=750&img=https://cdn.wallapop.com/images/10420/kg/33/__/c10420p1236341447/i6329357621.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
+                    </div>
+                    <div class="product-card">
+                        <span class="fav">♡</span>
+                        <img src="https://cdn.wallapop.com/images/10420/k2/rz/__/c10420p1213988240/i6184812889.jpg?pictureSize=W640" alt="Patinete Eléctrico Linear">
+                        <h3>Patinete Eléctrico ninebot | doble motor de 1200w en pico y 110 autonomía</h3>
+                        <p>Velocidad máxima legal: 20km/h deslimitado: 125km/h<br>Autonomía: 100 km</p>
+                        <div class="colors">
+                            <span class="color-dot" style="background:#795548"></span>
+                            <span class="color-dot" style="background:#fff"></span>
+                            <span class="color-dot" style="background:#4caf50"></span>
+                            <span class="color-dot" style="background:#cddc39"></span>
+                        </div>
+                        <div class="price">349,00 €</div>
+                        <a href="compra.html?nombre=Patinete M41 Tank Dual Motor&precio=349&img=https://cdn.wallapop.com/images/10420/k2/rz/__/c10420p1213988240/i6184812889.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
+                    </div>
+                    <div class="product-card">
+                        <span class="fav">♡</span>
+                        <img src="https://cdn.pixabay.com/photo/2020/06/17/19/36/electric-scooter-5308572_1280.jpg" alt="Patinete eléctrico M41 Tank">
+                        <h3>Patinete eléctrico M41 Tank | 2025 Model</h3>
+                        <p>Velocidad máxima: 38 km/h<br>Autonomía: 55 km</p>
+                        <div class="colors">
+                            <span class="color-dot" style="background:#1976d2"></span>
+                            <span class="color-dot" style="background:#cddc39"></span>
+                        </div>
+                        <div class="price">749,00 €</div>
+                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                    </div>
+                    <div class="product-card">
+                        <span class="offer">OFERTA</span>
+                        <span class="fav">♡</span>
+                        <img src="https://cdn.pixabay.com/photo/2018/07/10/20/39/electric-scooter-3526347_1280.jpg" alt="Patinete eléctrico Bison">
+                        <h3>Patinete eléctrico Bison - Homologado DGT</h3>
+                        <p>Velocidad máxima: 32 km/h<br>Autonomía: 45 km</p>
+                        <div class="colors">
+                            <span class="color-dot" style="background:#ff5252"></span>
+                            <span class="color-dot" style="background:#1976d2"></span>
+                            <span class="color-dot" style="background:#cddc39"></span>
+                            <span class="color-dot" style="background:#4caf50"></span>
+                            <span class="color-dot" style="background:#e91e63"></span>
+                        </div>
+                        <div class="price">699,00 €<span class="old-price">749,00 €</span></div>
+                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                    </div>
+                </div>
+            </section>
+            <section id="accesorios">
+                <h2>Accesorios</h2>
+                <div class="product-list">
+                    <div class="product-card">
+                        <img src="https://cdn.wallapop.com/images/10420/kc/u2/__/c10420p1230881833/i6295122947.jpg?pictureSize=W640" alt="Casco para patinete">
+                        <h3>Centralita Dualtron Victor</h3>
+                        <p> Modelo: 60V30A <br></p>
+                        <div class="price">210,00 €</div>
+                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://cdn.wallapop.com/images/10420/jk/rz/__/c10420p1183755966/i5978283957.jpg?pictureSize=W640" alt="Luces LED">
+                        <h3>Colin y excensor led para patinete electrico </h3>
+                        <p> disponible para ninebot y xiaomi <br>Fácil instalación</p>
+                        <div class="price">50,00 €</div>
+                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://cdn.pixabay.com/photo/2018/07/10/20/39/electric-scooter-3526347_1280.jpg" alt="Candado de seguridad">
+                        <h3>Candado de seguridad</h3>
+                        <p>Resistente y compacto<br>Ideal para patinetes</p>
+                        <div class="price">15,00 €</div>
+                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                    </div>
+                </div>
+            </section>
+            <section id="recambios">
+                <h2>Recambios</h2>
+                <div class="product-list">
+                    <div class="product-card">
+                        <img src="https://cdn.pixabay.com/photo/2016/11/29/09/32/helmet-1868616_1280.jpg" alt="Rueda de repuesto">
+                        <h3>Rueda de repuesto</h3>
+                        <p>Compatible con varios modelos</p>
+                        <div class="price">29,00 €</div>
+                        <button>Comprar</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://cdn.pixabay.com/photo/2017/01/06/19/15/electric-scooter-1958092_1280.jpg" alt="Batería adicional">
+                        <h3>Batería adicional</h3>
+                        <p>Mayor autonomía<br>Fácil instalación</p>
+                        <div class="price">99,00 €</div>
+                        <button>Comprar</button>
+                    </div>
+                </div>
+            </section>
+            <section id="informacion">
+                <h2>Más Información</h2>
+                <p>Si necesitas más detalles sobre patinetes eléctricos, no dudes en contactarnos:</p>
+                <p>Email: info@patineteselectricos.com</p>
+                <p>Teléfono: +34 123 456 789</p>
+                <p>Síguenos en redes sociales para actualizaciones y consejos.</p>
+            </section>
+        </main>
+    </div>
+    <footer>
+        <p>&copy; 2026 Patinetes Eléctricos. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

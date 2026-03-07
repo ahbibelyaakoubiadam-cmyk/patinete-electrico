@@ -1,0 +1,103 @@
+<h1>Página de Pago</h1>
+<p>Aquí verás los detalles de tu patinete.</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - Pago Seguro</title>
+    <style>
+        :root { --verde: #2e7d32; --verde-oscuro: #1b5e20; --gris-suave: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--gris-suave); margin: 0; padding: 20px; }
+        .checkout-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+        
+        .card, .resumen { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        
+        /* Estilos del Formulario */
+        h2 { color: var(--verde); margin-top: 0; }
+        .campo { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .boton-pagar { background: var(--verde); color: white; border: none; padding: 18px; width: 100%; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        
+        /* ESTILOS DEL RESUMEN ARREGLADO */
+        .product-img { width: 100%; border-radius: 8px; margin-bottom: 15px; border: 1px solid #eee; display: block; max-height: 200px; object-fit: cover; }
+        .resumen h3 { margin-top: 0; border-bottom: 2px solid var(--gris-suave); padding-bottom: 10px; }
+        .precio-total { font-size: 24px; font-weight: bold; text-align: right; color: var(--verde); margin: 20px 0; }
+        .linea-resumen { display: flex; justify-content: space-between; margin-bottom: 10px; color: #666; }
+        
+        @media (max-width: 850px) { .checkout-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="checkout-container">
+    <div class="card">
+        <h2>🛒 Datos de Envío y Pago</h2>
+        <form id="payForm">
+            <div class="campo"><label>Nombre Completo</label><input type="text" id="nom_cliente" required></div>
+            <div style="display:flex; gap:10px;">
+                <div class="campo" style="flex:1"><label>DNI</label><input type="text" required></div>
+                <div class="campo" style="flex:1"><label>Teléfono</label><input type="tel" required></div>
+            </div>
+            <div class="campo"><label>Dirección</label><input type="text" required></div>
+            <div class="campo"><label>Cuenta Bancaria (IBAN)</label><input type="text" placeholder="ES00..." required></div>
+            <button type="submit" class="boton-pagar">🔒 FINALIZAR COMPRA</button>
+        </form>
+    </div>
+
+    <div class="resumen">
+        <h3>Resumen del pedido</h3>
+        <img id="foto-resumen" src="" alt="Patinete" class="product-img">
+        <div id="nombre-resumen" style="font-weight:bold; font-size:18px; margin-bottom: 5px;">Cargando...</div>
+        <div style="color:#777; font-size:14px;">Modelo 2026 • Envío Gratis ✅</div>
+        
+        <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+        
+        <div class="linea-resumen">
+            <span>Subtotal:</span>
+            <span id="subtotal-resumen">0,00 €</span>
+        </div>
+        <div class="linea-resumen" style="color: var(--verde);">
+            <span>Envío:</span>
+            <span>GRATIS</span>
+        </div>
+        
+        <div class="precio-total">Total: <span id="total-resumen">0,00 €</span></div>
+        
+        <div style="text-align:center; opacity: 0.6;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="20">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" height="20" style="margin-left:15px;">
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. LEER LOS DATOS DE LA URL
+    const query = new URLSearchParams(window.location.search);
+    const pNombre = query.get('nombre');
+    const pPrecio = query.get('precio');
+    const pImagen = query.get('img');
+
+    // 2. RELLENAR EL RESUMEN SOLO SI HAY DATOS
+    if (pNombre && pPrecio && pImagen) {
+        document.getElementById('nombre-resumen').innerText = pNombre;
+        document.getElementById('subtotal-resumen').innerText = pPrecio + ",00 €";
+        document.getElementById('total-resumen').innerText = pPrecio + ",00 €";
+        document.getElementById('foto-resumen').src = pImagen;
+    } else {
+        // Por si alguien entra a compra.html directamente sin elegir nada
+        document.getElementById('nombre-resumen').innerText = "No has seleccionado ningún patinete";
+        document.getElementById('foto-resumen').style.display = "none";
+    }
+
+    // 3. ENVÍO DEL FORMULARIO
+    document.getElementById('payForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('✅ ¡Gracias ' + document.getElementById('nom_cliente').value + '!\nTu pedido de ' + pNombre + ' ha sido recibido.');
+        window.location.href = 'index.html';
+    });
+</script>
+
+</body>
+</html>
