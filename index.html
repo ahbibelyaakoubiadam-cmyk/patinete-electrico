@@ -48,6 +48,11 @@
             font-weight: bold;
             color: #2e7d32;
         }
+        .logo .site-logo {
+            height: 200px;
+            max-width: 360px;
+            display: block;
+        }
         nav {
             background: #f2f2f2;
             padding: 0.5rem 2rem;
@@ -114,6 +119,148 @@
             padding: 2rem;
             margin-bottom: 2rem;
         }
+
+        /* Accessories section styling */
+        #accesorios {
+            background: linear-gradient(160deg, rgba(0, 104, 189, 0.08), rgba(0, 0, 0, 0.02));
+            padding: 2.5rem;
+        }
+        #accesorios h2 {
+            color: #084b8a;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid rgba(8, 75, 138, 0.35);
+        }
+        #accesorios .section-lead {
+            max-width: 720px;
+            color: #2d3b4e;
+            margin: 0 0 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        #accesorios .product-card {
+            border: 1px solid rgba(13, 46, 81, 0.12);
+            box-shadow: 0 12px 22px rgba(13, 46, 81, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        #accesorios .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 34px rgba(13, 46, 81, 0.12);
+        }
+        #accesorios .product-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+        }
+        #accesorios .product-card p {
+            margin-bottom: 1rem;
+            color: #35415a;
+        }
+        #accesorios .product-card .price {
+            color: #0d3b75;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.1rem;
+        }
+        #accesorios .product-card .boton-comprar {
+            padding: 0.7rem 1.1rem;
+            font-size: 0.95rem;
+            border-radius: 999px;
+        }
+
+        /* Hero / Inicio */
+        #home {
+            padding: 3rem 2rem;
+            background: linear-gradient(140deg, rgba(0,119,182,0.15), rgba(0,60,150,0.05));
+            border-radius: 12px;
+        }
+        .home-hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .home-text {
+            flex: 1 1 360px;
+            min-width: 280px;
+        }
+        .home-text h2 {
+            font-size: 2.4rem;
+            margin: 0 0 1rem;
+            line-height: 1.2;
+            color: #0b3c72;
+        }
+        .home-text p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        .home-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            display: grid;
+            gap: 0.75rem;
+        }
+        .home-benefits li {
+            position: relative;
+            padding-left: 2rem;
+            font-weight: 500;
+            color: #2d2d2d;
+        }
+        .home-benefits li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            background: linear-gradient(90deg, #1e88e5, #0072c6);
+            color: #fff;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(0,0,0,0.18);
+        }
+        .home-graphic {
+            flex: 0 0 360px;
+            height: 260px;
+            border-radius: 18px;
+            background: radial-gradient(circle at top, rgba(0,184,255,0.2), transparent 60%),
+                        radial-gradient(circle at 80% 70%, rgba(0,120,210,0.35), transparent 55%);
+            box-shadow: 0 14px 26px rgba(0,0,0,0.14);
+            position: relative;
+            overflow: hidden;
+        }
+        .home-graphic-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+        @media (max-width: 860px) {
+            .home-hero {
+                flex-direction: column;
+            }
+            .home-graphic {
+                width: 100%;
+                height: 220px;
+            }
+        }
         .product-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -128,9 +275,23 @@
             margin-bottom: 1rem;
             position: relative;
         }
+        .product-card::before,
+        .library-item::before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 90px;
+            height: 90px;
+            background: url('logo-card.png') no-repeat center/contain;
+            opacity: 1;
+            z-index: 1000;
+            pointer-events: none;
+        }
         .product-card img {
-            width: 100%;
-            height: 140px;
+            width: 20%;
+            height: 30px;
             object-fit: contain;
             margin-bottom: 1rem;
         }
@@ -211,6 +372,68 @@
         .product-card button:hover {
             background: #1976d2;
         }
+
+        /* Biblioteca section styling */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 1rem;
+            grid-auto-rows: 1fr; /* filas igual altura */
+        }
+        .library-item {
+            background: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+            height: 100%;              /* estira para igualar fila */
+        }
+        .library-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        /* apply the same clean-image style across all card types */
+        .library-item img,
+        .product-card img {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            display: block;
+            margin: 0 auto 1rem;
+            object-fit: cover;           /* recorta para que todas tengan el mismo tamaño */
+            border-radius: 8px;
+        }
+        .library-item-content {
+            padding: 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .library-item h3 {
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem;
+            color: #2e7d32;
+        }
+        .library-item p {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 0.7rem;
+            flex: 1;
+        }
+        .library-link {
+            align-self: start;
+            color: #1976d2;
+            font-weight: 500;
+            text-decoration: none;
+            margin-top: auto;
+        }
+        .library-link:hover {
+            text-decoration: underline;
+        }
+
         footer {
             background: #222;
             color: #fff;
@@ -225,7 +448,9 @@
         Realiza tu primer pedido con el código ninebotAM y ahórrate los gastos de envío en España peninsular.
     </div>
     <header>
-        <div class="logo">𝓅𝒶𝓉𝒾𝓃𝑒𝓉𝑒 𝑒𝓁𝑒𝒸𝓉𝓇𝒾𝒸𝑜 𝟨𝟢𝓋</div>
+        <div class="logo">
+            <img src="https://lh3.googleusercontent.com/rd-gg-dl/AOI_d_-DzqTFwsRdhvrjqDClqeYNigaLQzobGwzWxcTT1VnN-q272vBSJIXMZhFOHpyGd9rnYxiwDgAm7ecHNjwlO2phcNeGRlSQ0ksTQ7eMGFeoOleVBwIkZO0YxqNsPybfQwNo4At81B2bm6LwdWm4JmzsXBtUzhyZBI_JeEW-yASNFmxCY-j-f8dMP0YuTEjewRbX7Ek1bNhIvduJ6XHzdeiTQ1tFcCINyIbdVzZYPm90-a6rhkxg_iq-Rqby25qJmPvI6efhoLQzjRddmWOLchTFiownFW8wnNMn-6C41AGLgDrk7BclMwxMtI5VDrrAC2Mk8OQo2XfiYvhzilwMyFUWIYxspLWuLpFhsuAMPmURKTSk6ld42bBl0DhUFrOuOm3RD4-q2LLrxuzBG5cP-UyBkNLG71q7jcRKXrU1OdO1IGKI5-dleo89GxCG1O-mQ9iCEGnOLBmokMoqyo9UQ5FuFvGLpkwyohZgevnDlj4TkU7LDg0wJgfmcfLRmLXJN3QTbWSpIDTNnXIBNAo2e_b2DO5qyDv-Zfw7uRSg6C_4TdLsAdawEZTsaZXvCCnc4JVQmwy9v2VZHHgnE-9KYBiLqtu0FaK_iIK6aGGL2soEzx1tJnzTLM6HFiHVV1kbvUr6n0b9DB3Ea-zTT2pEtMBMtQT8PwLB9M6G-rQj2S_P16aXbgs1m0QTh8cR7vYdEECJPYJ23Ths456RdHX8b2Wo5P0sRTzuWp4eyXedkHrkXwTE138gUmNSwcFARZTMaeIDWk0BMp0agVorzAikJM1fdbmg9sQJ7AFqMT2jpGzRupycJQOMLMHqMgl5ngY7h9sfVW4u6e0Zj8Wm_cEcBkJIW8LUnrYE93LQxfAu5FHkqJ6v344xivbpxCd7qZbNOEFgXLJnS2DR0pTACtOn2gmATZVlaM9o7uKB12o5LqTddQ49MAgvkI32ZujwW9AvqbyiSHUKHkiAmVzGP_oeZ7Ewqm5agoruMWVMGdUAYDqlRwExfXLw32mme32nULc5FbOlhQCLf80QZ2ZxktyxwDfBqTJUOES10bBonqkIAZQTekLIhTMgdYQb8f94S0sxAEa_ysXyBuqmO313g2RdjMsI6Aj0TGfYqNGE1rK99pdLTNvEjm3aVGpilFLwz-YcgnQNCvXfzka6BKOeJNfDVU4aYraiajvjYNlA833ydtsBA3PsaRMdmERk0tYQfhRT6mkQrT1fg6-ECWdAtO8b=s1024-rj" alt="Patinete Eléctrico 60V" class="site-logo" onerror="this.onerror=null;this.src='logo.svg'">
+        </div>
         <div>
             <input type="text" placeholder="Buscar productos" style="padding:0.5rem;border-radius:4px;border:1px solid #ccc;">
             <span style="margin-left:1rem;font-size:1.3rem;">🛒</span>
@@ -254,48 +479,68 @@
         </aside>
         <main>
             <section id="home">
-                <h2>𝖎𝖓𝖎𝖈𝖎𝖔</h2>
-                <p>En <b>Patinetes Eléctricos</b> estamos especializados en patinetes eléctricos y ecológicos. Si estás pensando en comprar patinete eléctrico, te sugerimos el clásico sin asiento o, si prefieres mayor comodidad, el modelo de patín eléctrico con asiento. Encontrarás todo en nuestra tienda: alta calidad y garantía superior a los demás en monopatines eléctricos para adaptarse a tus necesidades. ¡Ofrecemos una experiencia única en electric scooter!</p>
+                <div class="home-hero">
+                    <div class="home-text">
+                        <h2>𝕯𝖔𝖒𝖎𝖓𝖆 𝖑𝖆 𝖈𝖎𝖚𝖉𝖆𝖉 𝖈𝖔𝖓 𝖕𝖔𝖙𝖊𝖓𝖈𝖎𝖆</h2>
+                        <p>En <b>Patinetes Eléctricos</b> te ayudamos a encontrar el patinete 60V ideal, con los mejores modelos y accesorios. Calidad, rendimiento y autonomía pensados para tus rutas diarias.</p>
+                        <ul class="home-benefits">
+                            <li>Asesoría personalizada para elegir tu modelo</li>
+                            <li>Accesorios compatibles y seguridad reforzada</li>
+                            <li>Envíos rápidos y soporte postventa</li>
+                        </ul>
+                        <a href="#productos" class="cta-button">Ver Productos</a>
+                    </div>
+                    <div class="home-graphic" aria-hidden="true">
+                        <img src="https://cdn.wallapop.com/images/10420/kh/v9/__/c10420p1239336240/i6351557267.jpg?pictureSize=W640" alt="Patinete eléctrico" class="home-graphic-img" loading="lazy">
+                    </div>
+                </div>
             </section>
             <section id="biblioteca">
                 <h2>Biblioteca</h2>
-                <ul>
-                    <li><a href="#">Cómo elegir el patinete eléctrico perfecto: 
-Elegir un patinete eléctrico puede parecer complicado, pero si tienes en cuenta algunos factores clave podrás encontrar el modelo que mejor se adapte a tus necesidades. Aquí tienes los aspectos más importantes que debes considerar.
-
-1. Define el uso que le vas a dar
-Antes de comprar un patinete, piensa para qué lo vas a utilizar. No es lo mismo usarlo para trayectos cortos por la ciudad que para recorridos largos o con muchas cuestas. Elegir el modelo depende principalmente del uso que le des.
-
-
-Ejemplos:
-Trayectos cortos: modelos ligeros y económicos.
-Uso diario en ciudad: patinetes con más autonomía y comodidad.
-Zonas con cuestas: modelos con motor más potente.
-
-
-2. Potencia del motor
-La potencia determina qué tan bien acelera el patinete y cómo sube las cuestas.
-
-
-Recomendaciones:
-250–400 W: trayectos cortos y terrenos planos.
-400–500 W: uso urbano habitual.
-Más de 500 W: para cuestas o usuarios más exigentes.
-Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
-
-                    <li><a href="#">Mantenimiento básico de patinetes</a></li>
-                    <li><a href="#">Normativas de circulación en España</a></li>
-                    <li><a href="#">Beneficios ambientales de los patinetes eléctricos</a></li>
-                </ul>
+                <div class="library-grid">
+                    <div class="library-item">
+                        <img src="https://cdn.wallapop.com/images/10420/k5/ef/__/c10420p1218395425/i6213204504.jpg?pictureSize=W640" alt="Elegir patinete eléctrico">
+                        <div class="library-item-content">
+                            <h3>Cómo elegir el patinete eléctrico perfecto</h3>
+                            <p>Consejos sobre potencia, uso y autonomía para que elijas el modelo ideal según tus necesidades diarias.</p>
+                            
+                        </div>
+                    </div>
+                    <div class="library-item">
+                        <img src="https://cdn.wallapop.com/images/10420/jw/vb/__/c10420p1204066797/i6120703523.jpg?pictureSize=W640" alt="Mantenimiento patinete">
+                        <div class="library-item-content">
+                            <h3>Mantenimiento básico de patinetes</h3>
+                            <p>Guía de pasos sencillos para conservar tu patinete en perfecto estado y alargar su vida útil.</p>
+                            
+                        </div>
+                    </div>
+                    <div class="library-item">
+                        <img src="https://cdn.wallapop.com/images/10420/kf/k0/__/c10420p1235451826/i6328059880.jpg?pictureSize=W640" alt="Normativas patinete">
+                        <div class="library-item-content">
+                            <h3>Normativas de circulación en España</h3>
+                            <p>Todo lo que debes saber sobre las leyes y regulaciones para conducir tu patinete sin sorpresas.</p>
+                            
+                        </div>
+                    </div>
+                    <div class="library-item">
+                        <img src="https://cdn.wallapop.com/images/10420/ka/id/__/c10420p1226977502/i6269042879.jpg?pictureSize=W640" alt="Beneficios ambientales">
+                        <div class="library-item-content">
+                            <h3>Beneficios ambientales</h3>
+                            <p>Descubre cómo los patinetes eléctricos ayudan a reducir emisiones y mejoran la movilidad urbana.</p>
+                            
+                        </div>
+                    </div>
+                </div>
             </section>
             <section id="productos">
                 <h2>Productos</h2>
+                <p class="section-lead">Explora nuestra selección de patinetes eléctricos más vendidos. Cada modelo ha sido probado y recomendado por riders reales para ofrecerte rendimiento, seguridad y estilo en cada trayecto.</p>
                 <div class="product-list">
                     <div class="product-card">
                         <span class="fav">♡</span>
                         <img src="https://cdn.wallapop.com/images/10420/kc/y0/__/c10420p1231065555/i6296081120.jpg?pictureSize=W640" alt="Patinete Eléctrico con asiento">
-                        <h3>Patinete Eléctrico ninebot modificado </h3>
-                        <p>Velocidad máxima: 25 km/h deslimitado: 111km/h <br>Autonomía: 90km</p>
+                        <h3>Patinete Eléctrico ninebot modificado</h3>
+                        <p>Velocidad máxima: 25 km/h (deslimitado 111 km/h)<br>Autonomía: 90 km</p>
                         <div class="colors">
                             <span class="color-dot" style="background:#b0b0b0"></span>
                             <span class="color-dot" style="background:#fff"></span>
@@ -307,10 +552,10 @@ Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
                     <div class="product-card">
                         <span class="fav">♡</span>
                         <img src="https://cdn.wallapop.com/images/10420/kg/33/__/c10420p1236341447/i6329357621.jpg?pictureSize=W640" alt="M41 Tank Dual Motor">
-                        <h3>Patinete Eléctrico xiaomi modificado </h3>
-                        <p>Velocidad máxima: 25 km/h deslimitado: 90km/h <br>Autonomía: 60 km</p>
+                        <h3>Patinete Eléctrico Xiaomi modificado</h3>
+                        <p>Velocidad máxima: 25 km/h (deslimitado 90 km/h)<br>Autonomía: 60 km</p>
                         <div class="colors">
-                            <span class="color-dot" style="background:#ff5252"></span>
+                            <span class="color-dot" style="background:#050505"></span>
                             <span class="color-dot" style="background:#1976d2"></span>
                             <span class="color-dot" style="background:#cddc39"></span>
                             <span class="color-dot" style="background:#4caf50"></span>
@@ -321,28 +566,28 @@ Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
                     <div class="product-card">
                         <span class="fav">♡</span>
                         <img src="https://cdn.wallapop.com/images/10420/k2/rz/__/c10420p1213988240/i6184812889.jpg?pictureSize=W640" alt="Patinete Eléctrico Linear">
-                        <h3>Patinete Eléctrico ninebot | doble motor de 1200w en pico y 110 autonomía</h3>
-                        <p>Velocidad máxima legal: 20km/h deslimitado: 125km/h<br>Autonomía: 100 km</p>
+                        <h3>Patinete Eléctrico ninebot | doble motor</h3>
+                        <p>Velocidad máxima (legal): 20 km/h (deslimitado 125 km/h)<br>Autonomía: 100 km</p>
                         <div class="colors">
                             <span class="color-dot" style="background:#795548"></span>
                             <span class="color-dot" style="background:#fff"></span>
                             <span class="color-dot" style="background:#4caf50"></span>
                             <span class="color-dot" style="background:#cddc39"></span>
                         </div>
-                        <div class="price">349,00 €</div>
+                        <div class="price">1.200,00 €</div>
                         <a href="compra.html?nombre=Patinete M41 Tank Dual Motor&precio=349&img=https://cdn.wallapop.com/images/10420/k2/rz/__/c10420p1213988240/i6184812889.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
                     </div>
                     <div class="product-card">
                         <span class="fav">♡</span>
                         <img src="https://cdn.pixabay.com/photo/2020/06/17/19/36/electric-scooter-5308572_1280.jpg" alt="Patinete eléctrico M41 Tank">
-                        <h3>Patinete eléctrico M41 Tank | 2025 Model</h3>
+                        <h3>Patinete Eléctrico M41 Tank | 2025 Model</h3>
                         <p>Velocidad máxima: 38 km/h<br>Autonomía: 55 km</p>
                         <div class="colors">
                             <span class="color-dot" style="background:#1976d2"></span>
                             <span class="color-dot" style="background:#cddc39"></span>
                         </div>
                         <div class="price">749,00 €</div>
-                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                        <a href="compra.html?nombre=Patinete M41 Tank | 2025 Model&precio=749&img=https://cdn.pixabay.com/photo/2020/06/17/19/36/electric-scooter-5308572_1280.jpg" class="boton-comprar">Comprar</a>
                     </div>
                     <div class="product-card">
                         <span class="offer">OFERTA</span>
@@ -358,33 +603,34 @@ Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
                             <span class="color-dot" style="background:#e91e63"></span>
                         </div>
                         <div class="price">699,00 €<span class="old-price">749,00 €</span></div>
-                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                        <a href="compra.html?nombre=Patinete M41 Tank | 2025 Model&precio=749&img=https://cdn.pixabay.com/photo/2020/06/17/19/36/electric-scooter-5308572_1280.jpg" class="boton-comprar">Comprar</a>
                     </div>
                 </div>
             </section>
             <section id="accesorios">
                 <h2>Accesorios</h2>
+                <p class="section-lead">Encuentra los complementos y recambios que harán tu patinete más seguro, más cómodo y más completo. Todos los accesorios están seleccionados para ofrecerte la máxima compatibilidad y rendimiento.</p>
                 <div class="product-list">
                     <div class="product-card">
-                        <img src="https://cdn.wallapop.com/images/10420/kc/u2/__/c10420p1230881833/i6295122947.jpg?pictureSize=W640" alt="Casco para patinete">
+                        <img src="https://cdn.wallapop.com/images/10420/kc/u2/__/c10420p1230881833/i6295122947.jpg?pictureSize=W640" alt="Centralita Dualtron Victor">
                         <h3>Centralita Dualtron Victor</h3>
-                        <p> Modelo: 60V30A <br></p>
+                        <p>Modelo: 60V30A</p>
                         <div class="price">210,00 €</div>
-                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                        <a href="compra.html?nombre=Centralita Dualtron Victor&precio=210&img=https://cdn.wallapop.com/images/10420/kc/u2/__/c10420p1230881833/i6295122947.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
                     </div>
                     <div class="product-card">
                         <img src="https://cdn.wallapop.com/images/10420/jk/rz/__/c10420p1183755966/i5978283957.jpg?pictureSize=W640" alt="Luces LED">
-                        <h3>Colin y excensor led para patinete electrico </h3>
-                        <p> disponible para ninebot y xiaomi <br>Fácil instalación</p>
+                        <h3>Colin + extensor LED</h3>
+                        <p>Compatible con Ninebot y Xiaomi. Fácil instalación.</p>
                         <div class="price">50,00 €</div>
-                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                        <a href="compra.html?nombre=Colin y Extensor LED&precio=50&img=https://cdn.wallapop.com/images/10420/jk/rz/__/c10420p1183755966/i5978283957.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
                     </div>
                     <div class="product-card">
-                        <img src="https://cdn.pixabay.com/photo/2018/07/10/20/39/electric-scooter-3526347_1280.jpg" alt="Candado de seguridad">
-                        <h3>Candado de seguridad</h3>
-                        <p>Resistente y compacto<br>Ideal para patinetes</p>
-                        <div class="price">15,00 €</div>
-                        <a href="compra.html" class="boton-comprar">Comprar</a>
+                        <img src="https://cdn.wallapop.com/images/10420/kd/2i/__/c10420p1231276162/i6297238634.jpg?pictureSize=W640" alt="Candado de seguridad">
+                        <h3>Display Eye 4</h3>
+                        <p>Resistente, compacto y muy fácil de usar.</p>
+                        <div class="price">80,00 €</div>
+                        <a href="compra.html?nombre=Display Eye 4&precio=80&img=https://cdn.wallapop.com/images/10420/kd/2i/__/c10420p1231276162/i6297238634.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
                     </div>
                 </div>
             </section>
@@ -392,18 +638,18 @@ Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
                 <h2>Recambios</h2>
                 <div class="product-list">
                     <div class="product-card">
-                        <img src="https://cdn.pixabay.com/photo/2016/11/29/09/32/helmet-1868616_1280.jpg" alt="Rueda de repuesto">
+                        <img src="https://cdn.wallapop.com/images/10420/kh/bl/__/c10420p1238418018/i6346129012.jpg?pictureSize=W640" alt="Rueda de repuesto">
                         <h3>Rueda de repuesto</h3>
-                        <p>Compatible con varios modelos</p>
-                        <div class="price">29,00 €</div>
-                        <button>Comprar</button>
+                        <p>Compatible con varios modelos sobretodo todos los modelos de xiaomi</p>
+                        <div class="price">20,00 €</div>
+                        <a href="compra.html?nombre=Rueda de Repuesto&precio=20&img=https://cdn.wallapop.com/images/10420/kh/bl/__/c10420p1238418018/i6346129012.jpg?pictureSize=W640" class="boton-comprar">Comprar</a>
                     </div>
                     <div class="product-card">
                         <img src="https://cdn.pixabay.com/photo/2017/01/06/19/15/electric-scooter-1958092_1280.jpg" alt="Batería adicional">
                         <h3>Batería adicional</h3>
                         <p>Mayor autonomía<br>Fácil instalación</p>
                         <div class="price">99,00 €</div>
-                        <button>Comprar</button>
+                        <a href="compra.html" class="boton-comprar">Comprar</a>
                     </div>
                 </div>
             </section>
@@ -412,7 +658,9 @@ Cuanta más potencia tenga, mejor responderá en pendientes o con mayor peso.
                 <p>Si necesitas más detalles sobre patinetes eléctricos, no dudes en contactarnos:</p>
                 <p>Email: info@patineteselectricos.com</p>
                 <p>Teléfono: +34 123 456 789</p>
-                <p>Síguenos en redes sociales para actualizaciones y consejos.</p>
+                <p>Síguenos en redes sociales para actualizaciones y consejos.
+                    "@MTO_23a  @mayav.t_"
+                </p>
             </section>
         </main>
     </div>
