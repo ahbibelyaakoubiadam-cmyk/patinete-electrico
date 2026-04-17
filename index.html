@@ -382,7 +382,7 @@
             grid-auto-rows: 1fr; /* filas igual altura */
         }
         #biblioteca {
-    background-color: #d3f6f8 !important; 
+    background-color: #rgba(0, 119, 182, 0.15) !important; 
     padding: 60px 20px !important;       
     margin: 20px 0 !important;           
     border-radius: 15px;                 
@@ -395,7 +395,7 @@
     margin-bottom: 40px;                 /* Separación con las tarjetas */
 }
         .library-item {
-            background: #d3f6f8;
+            background: #e7effa;
             border-radius: 8px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
             overflow: hidden;
@@ -447,6 +447,36 @@
             text-decoration: underline;
         }
 
+        .policy-columns {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .policy-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        #politica-privacidad h3 {
+            margin-top: 0;
+            color: #0d3b75;
+            font-size: 1.05rem;
+        }
+        #politica-privacidad ul {
+            margin: 0.5rem 0 0 1.2rem;
+            padding-left: 0;
+        }
+        #politica-privacidad p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        @media (max-width: 900px) {
+            .policy-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
         footer {
             background: #0a0a0a;
             color: #fff;
@@ -460,9 +490,10 @@
     <div class="top-bar">
         Realiza tu primer pedido con el código ninebotAM y ahórrate los gastos de envío en España peninsular.
     </div>
-    <header>
+    <header >
         <div class="logo">
-            <img src="https://lh3.googleusercontent.com/rd-gg-dl/AOI_d_-DzqTFwsRdhvrjqDClqeYNigaLQzobGwzWxcTT1VnN-q272vBSJIXMZhFOHpyGd9rnYxiwDgAm7ecHNjwlO2phcNeGRlSQ0ksTQ7eMGFeoOleVBwIkZO0YxqNsPybfQwNo4At81B2bm6LwdWm4JmzsXBtUzhyZBI_JeEW-yASNFmxCY-j-f8dMP0YuTEjewRbX7Ek1bNhIvduJ6XHzdeiTQ1tFcCINyIbdVzZYPm90-a6rhkxg_iq-Rqby25qJmPvI6efhoLQzjRddmWOLchTFiownFW8wnNMn-6C41AGLgDrk7BclMwxMtI5VDrrAC2Mk8OQo2XfiYvhzilwMyFUWIYxspLWuLpFhsuAMPmURKTSk6ld42bBl0DhUFrOuOm3RD4-q2LLrxuzBG5cP-UyBkNLG71q7jcRKXrU1OdO1IGKI5-dleo89GxCG1O-mQ9iCEGnOLBmokMoqyo9UQ5FuFvGLpkwyohZgevnDlj4TkU7LDg0wJgfmcfLRmLXJN3QTbWSpIDTNnXIBNAo2e_b2DO5qyDv-Zfw7uRSg6C_4TdLsAdawEZTsaZXvCCnc4JVQmwy9v2VZHHgnE-9KYBiLqtu0FaK_iIK6aGGL2soEzx1tJnzTLM6HFiHVV1kbvUr6n0b9DB3Ea-zTT2pEtMBMtQT8PwLB9M6G-rQj2S_P16aXbgs1m0QTh8cR7vYdEECJPYJ23Ths456RdHX8b2Wo5P0sRTzuWp4eyXedkHrkXwTE138gUmNSwcFARZTMaeIDWk0BMp0agVorzAikJM1fdbmg9sQJ7AFqMT2jpGzRupycJQOMLMHqMgl5ngY7h9sfVW4u6e0Zj8Wm_cEcBkJIW8LUnrYE93LQxfAu5FHkqJ6v344xivbpxCd7qZbNOEFgXLJnS2DR0pTACtOn2gmATZVlaM9o7uKB12o5LqTddQ49MAgvkI32ZujwW9AvqbyiSHUKHkiAmVzGP_oeZ7Ewqm5agoruMWVMGdUAYDqlRwExfXLw32mme32nULc5FbOlhQCLf80QZ2ZxktyxwDfBqTJUOES10bBonqkIAZQTekLIhTMgdYQb8f94S0sxAEa_ysXyBuqmO313g2RdjMsI6Aj0TGfYqNGE1rK99pdLTNvEjm3aVGpilFLwz-YcgnQNCvXfzka6BKOeJNfDVU4aYraiajvjYNlA833ydtsBA3PsaRMdmERk0tYQfhRT6mkQrT1fg6-ECWdAtO8b=s1024-rj" alt="Patinete Eléctrico 60V" class="site-logo" onerror="this.onerror=null;this.src='logo.svg'">
+            <img src="loguito.png" alt="Patinete Eléctrico 60V" class="site-logo">
+            <h1 style="">Patinete Eléctrico 60V</h1>
         </div>
         <div>
             <input type="text" placeholder="Buscar productos" style="padding:0.5rem;border-radius:4px;border:1px solid #ccc;">
@@ -470,10 +501,12 @@
         </div>
     </header>
     <nav>
-        <a href="#home">𝖎𝖓𝖎𝖈𝖎𝖔</a>
-        <a href="#biblioteca">𝖇𝖎𝖇𝖑𝖎𝖔𝖙𝖊𝖈𝖆</a>
-        <a href="#productos">𝖕𝖗𝖔𝖉𝖚𝖈𝖙𝖔𝖘</a>
-        <a href="#informacion">𝕸á𝖘 𝕴𝖓𝖋𝖔𝖗𝖒𝖆𝖈𝖎ó𝖓</a>
+        <a href="#home">Inicio</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#productos">Productos</a>
+        <a href="#accesorios">Accesorios</a>
+        <a href="#informacion">Más Información</a>
+        <a href="#politica-privacidad">Política de Privacidad</a>
     </nav>
     <div class="container">
         <aside class="sidebar">
@@ -667,13 +700,90 @@
                 </div>
             </section>
             <section id="informacion">
-                <h2>Más Información</h2>
+                <h2>𝓜á𝓼 𝓘𝓷𝓯𝓸𝓻𝓶𝓪𝓬𝓲ó𝓷</h2>
                 <p>Si necesitas más detalles sobre patinetes eléctricos, no dudes en contactarnos:</p>
                 <p>Email: info@patineteselectricos.com</p>
                 <p>Teléfono: +34 123 456 789</p>
                 <p>Síguenos en redes sociales para actualizaciones y consejos.
                     "@MTO_23a  @mayav.t_"
                 </p>
+            </section>
+            <section id="politica-privacidad">
+                <h2>𝓟𝓸𝓵í𝓽𝓲𝓬𝓪 𝓭𝓮 𝓟𝓻𝓲𝓿𝓪𝓬𝓲𝓭𝓪𝓭</h2>
+                <div class="policy-columns">
+                    <div class="policy-column">
+                        <div>
+                            <h3>1. Responsable de los datos</h3>
+                            <p>Patinetes Eléctricos es responsable del tratamiento de tus datos personales. Para cualquier consulta sobre nuestra política de privacidad, puedes contactarnos en info@patineteselectricos.com.</p>
+                        </div>
+                        <div>
+                            <h3>2. Datos que recopilamos</h3>
+                            <p>Recopilamos datos personales cuando realizas una compra, creas una cuenta o te suscribes a nuestro boletín. Esto incluye:</p>
+                            <ul>
+                                <li>Nombre y apellidos</li>
+                                <li>Dirección de correo electrónico</li>
+                                <li>Número de teléfono</li>
+                                <li>Dirección de envío</li>
+                                <li>Números de DNI/NIE e IBAN para pagos</li>
+                                <li>Historial de compras y preferencias</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>3. Cómo usamos tus datos</h3>
+                            <p>Utilizamos tus datos para:</p>
+                            <ul>
+                                <li>Procesar y enviar tus pedidos</li>
+                                <li>Contactarte sobre tu compra o servicio al cliente</li>
+                                <li>Personalizar tu experiencia en nuestra plataforma</li>
+                                <li>Enviar información sobre nuevos productos y ofertas (si has dado tu consentimiento)</li>
+                                <li>Cumplir con obligaciones legales y regulatorias</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>4. Seguridad de tus datos</h3>
+                            <p>Implementamos medidas técnicas y organizativas para proteger tus datos contra acceso no autorizado, alteración, pérdida o divulgación. Todos los datos sensibles se cifran mediante protocolo HTTPS seguro.</p>
+                        </div>
+                        <div>
+                            <h3>5. Derechos de los usuarios</h3>
+                            <p>Tienes derecho a:</p>
+                            <ul>
+                                <li>Acceder a tus datos personales</li>
+                                <li>Rectificar datos incorrectos</li>
+                                <li>Solicitar la eliminación de tus datos</li>
+                                <li>Oponerme al tratamiento de tus datos</li>
+                                <li>Portabilidad de datos</li>
+                                <li>Retirar tu consentimiento en cualquier momento</li>
+                            </ul>
+                            <p>Para ejercer cualquiera de estos derechos, contacta a info@patineteselectricos.com.</p>
+                        </div>
+                    </div>
+                    <div class="policy-column">
+                        <div>
+                            <h3>6. Cookies</h3>
+                            <p>Nuestra web utiliza cookies para mejorar tu experiencia de navegación. Las cookies son pequeños archivos que se guardan en tu dispositivo. Puedes cambiar la configuración de cookies en tu navegador en cualquier momento.</p>
+                        </div>
+                        <div>
+                            <h3>7. Compartir datos con terceros</h3>
+                            <p>No compartimos tus datos personales con terceros sin tu consentimiento, excepto cuando sea legalmente requerido o necesario para entregar tus pedidos (ejemplo: empresas de logística).</p>
+                        </div>
+                        <div>
+                            <h3>8. Retención de datos</h3>
+                            <p>Conservamos tus datos personales mientras mantengas tu cuenta activa. Si solicitas la eliminación de tu cuenta, eliminaremos tus datos dentro de 30 días, salvo que la ley nos obligue a mantenerlos por más tiempo.</p>
+                        </div>
+                        <div>
+                            <h3>9. Cambios en esta política</h3>
+                            <p>Nos reservamos el derecho a actualizar esta política de privacidad en cualquier momento. Los cambios significativos serán notificados a través de un aviso en nuestro sitio web.</p>
+                        </div>
+                        <div>
+                            <h3>10. Contacto y reclamaciones</h3>
+                            <p>Si tienes preguntas sobre nuestra política de privacidad o deseas hacer una reclamación, por favor contacta a:</p>
+                            <p><strong>Email:</strong> info@patineteselectricos.com<br>
+                            <strong>Teléfono:</strong> +34 123 456 789<br>
+                            <strong>Dirección:</strong> [Tu dirección de empresa aquí]</p>
+                            <p><em>Última actualización: Abril de 2026</em></p>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
     </div>
